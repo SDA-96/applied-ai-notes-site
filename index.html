@@ -338,6 +338,109 @@
         <div><strong>02</strong><span>核验 2 条引用</span><p>打开原始来源核对结论。</p></div>
         <div><strong>03</strong><span>存入知识库</span><p>让成果可以再次检索和调用。</p></div>
       </div>
+
+
+      <section class="homework-archive" aria-labelledby="homework-archive-title">
+        <header class="archive-heading">
+          <div>
+            <p class="card-kicker">ASSIGNMENT ARCHIVE / 02</p>
+            <h3 id="homework-archive-title">两次作业成果</h3>
+          </div>
+          <p>这里收录已完成的两份作业正文：一份聚焦气象可作业窗口的数据分析，另一份完成果园巡田机器人的八维度调研与来源核验。</p>
+        </header>
+
+        <div class="homework-list">
+          <article class="homework-card" id="homework-weather">
+            <header class="homework-head">
+              <div class="homework-number" aria-hidden="true">01</div>
+              <div>
+                <p class="card-kicker">WEEK 02 · DATA ANALYSIS</p>
+                <h3>洛川巡田机器人气象可作业窗口</h3>
+                <p class="homework-question">洛川巡田机器人2021—2025年气象可作业窗口如何变化，哪些月份适合田间试验？</p>
+              </div>
+            </header>
+
+            <div class="homework-grid">
+              <section class="homework-block">
+                <h4>数据来源</h4>
+                <p><a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noreferrer">Open-Meteo 历史天气 API</a>，洛川网格（35.75°N，109.48°E），共 1826 日；使用日最高/最低温、降水、最大风速，2026-12-04 获取。</p>
+              </section>
+              <section class="homework-block">
+                <h4>处理过程</h4>
+                <p>缺失或异常记录剔除 <strong>0 条</strong>。可作业日的判定条件为：降水 &lt; 1 mm、风速 ≤ 20 km/h、最低温 ≥ 0℃、最高温 ≤ 35℃，随后按月汇总。</p>
+              </section>
+            </div>
+
+            <section class="homework-block homework-block-wide">
+              <h4>关键发现与课题启示</h4>
+              <p>共有 <strong>641 日</strong>可作业，全年可作业率为 <strong>35.1%</strong>；6 月最高，为 <strong>60.7%</strong>，10 月为 <strong>58.7%</strong>，冬季接近关闭。</p>
+              <div class="work-window-stats" aria-label="不同季节的可作业率">
+                <div><span>冬</span><strong>1.6%</strong></div>
+                <div><span>春</span><strong>34.6%</strong></div>
+                <div><span>夏</span><strong>55.7%</strong></div>
+                <div><span>秋</span><strong>48.1%</strong></div>
+                <div><span>全年</span><strong>35.1%</strong></div>
+              </div>
+              <div class="table-scroll">
+                <table class="work-window-table">
+                  <caption>2021—2025 年洛川巡田可作业率</caption>
+                  <thead><tr><th scope="col">时段</th><th scope="col">可作业率</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">冬</th><td>1.6%</td></tr>
+                    <tr><th scope="row">春</th><td>34.6%</td></tr>
+                    <tr><th scope="row">夏</th><td>55.7%</td></tr>
+                    <tr><th scope="row">秋</th><td>48.1%</td></tr>
+                    <tr><th scope="row">全年</th><td>35.1%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>田间试验宜优先选择 6 月和 10 月；样机验证应重点检查快换电、散热、防尘与雨天禁行能力。</p>
+            </section>
+
+            <section class="homework-block homework-block-wide">
+              <h4>局限与结论</h4>
+              <p>结果仅代表单网格点气象，不等于实机出勤率或长期趋势；仍需结合园内微气候、坡度及样机数据复核。</p>
+            </section>
+
+            <footer class="ai-note">
+              <span>AI 使用说明</span>
+              <p>AI 用于检索、代码与校对；已重跑并核对 1826 条记录及 641 个可作业日。</p>
+            </footer>
+          </article>
+
+          <article class="homework-card" id="homework-robot">
+            <header class="homework-head">
+              <div class="homework-number" aria-hidden="true">02</div>
+              <div>
+                <p class="card-kicker">WEEK 01 · DEEP RESEARCH</p>
+                <h3>果园巡田机器人设计与制造调研</h3>
+                <p class="homework-question">如何面向窄行距、低冠层和 GNSS 遮挡环境，设计低成本、可制造、易维护的果园巡田机器人，验证导航、巡检与数据闭环？</p>
+              </div>
+            </header>
+
+            <section class="homework-block homework-block-wide">
+              <h4>检索与核验</h4>
+              <p>检索 OpenAlex、Crossref、Semantic Scholar，初筛 40 条；按相关性、田间验证及可靠性保留 4 篇，核验题名、期刊、年份及 DOI。</p>
+            </section>
+
+            <section class="homework-block homework-block-wide">
+              <h4>关键发现与课题启示</h4>
+              <p>八维度发现：巡田的核心是规范化采集、异常定位与追溯，不是“会走的相机”；首版只做巡田；窄行、低冠层和 GNSS 遮挡要求低速轻量底盘及 LiDAR-IMU-RTK 融合；模块化、快换、IP65 和 DFMA 决定可制造性；基础/专业版分级控制成本；保留安全降级与农艺师复核；以完成率、定位误差、数据完整率和维修时间验收。</p>
+              <p>启示：先做单一树种样机，把制造、售后前置；研究聚焦遮挡下稳定定位与异常追溯，并进行田间对照验证。</p>
+            </section>
+
+            <section class="homework-block homework-block-wide">
+              <h4>参考文献</h4>
+              <ol class="doi-list">
+                <li><a href="https://doi.org/10.3390/s25216662" target="_blank" rel="noreferrer">10.3390/s25216662</a></li>
+                <li><a href="https://doi.org/10.1016/j.biosystemseng.2019.08.019" target="_blank" rel="noreferrer">10.1016/j.biosystemseng.2019.08.019</a></li>
+                <li><a href="https://doi.org/10.1016/j.compag.2024.108870" target="_blank" rel="noreferrer">10.1016/j.compag.2024.108870</a></li>
+                <li><a href="https://doi.org/10.3390/agronomy12102509" target="_blank" rel="noreferrer">10.3390/agronomy12102509</a></li>
+              </ol>
+            </section>
+          </article>
+        </div>
+      </section>
     </section>
 
     <section class="section shell note-section" id="github">
