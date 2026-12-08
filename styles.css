@@ -521,7 +521,7 @@ a {
 
 .feature-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr 0.9fr;
+  grid-template-columns: 1.1fr 0.9fr;
   gap: 16px;
 }
 
@@ -1290,9 +1290,6 @@ code {
     grid-template-columns: 1fr 1fr;
   }
 
-  .feature-card:first-child {
-    grid-column: 1 / -1;
-  }
 
   .knowledge-layout,
   .environment-layout {
