@@ -64,7 +64,7 @@ quizForm?.addEventListener("submit", (event) => {
     score >= 9
       ? "掌握扎实。最后回看错题和易混概念即可。"
       : score >= 7
-        ? "基础已过关。建议重点补比较题和原理题。"
+        ? "基础已过关。建议重点补易混点和作业复述。"
         : "先回到知识地图重新梳理，再从高频问答开始复习。";
 
   quizResult.textContent = `得分：${score} / ${quizQuestions.length}。${feedback}`;
@@ -80,7 +80,7 @@ const reviewTaskCount = document.querySelector("#review-task-count");
 const reviewTaskProgress = document.querySelector("#review-task-progress-bar");
 const reviewTaskContainer = document.querySelector(".final-check-card .task-progress");
 const reviewReadyMessage = document.querySelector("#review-ready-message");
-const reviewStorageKey = "course-review-tasks";
+const reviewStorageKey = "course-review-tasks-v2";
 
 function getSavedReviewTasks() {
   try {
