@@ -57,7 +57,7 @@ if ("IntersectionObserver" in window) {
 const checklist = [...document.querySelectorAll("[data-task]")];
 const taskCount = document.querySelector("#task-count");
 const taskProgress = document.querySelector("#task-progress-bar");
-const taskProgressContainer = document.querySelector(".task-progress");
+const taskProgressContainer = document.querySelector(".checklist-card .task-progress");
 const taskStorageKey = "course-notes-tasks";
 
 function getSavedTasks() {
@@ -69,6 +69,7 @@ function getSavedTasks() {
 }
 
 function updateTaskProgress() {
+  if (!checklist.length) return;
   const completed = checklist.filter((item) => item.checked).length;
   if (taskCount) taskCount.textContent = `${completed} / ${checklist.length}`;
   if (taskProgress) taskProgress.style.width = `${(completed / checklist.length) * 100}%`;

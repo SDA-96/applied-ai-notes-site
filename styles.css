@@ -200,10 +200,12 @@ a {
 
 .site-nav a {
   position: relative;
+  flex: 0 0 auto;
   padding: 4px 0;
   color: var(--muted);
   font-size: 0.83rem;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-nav a::after {
@@ -656,12 +658,27 @@ a {
 
 .dimension-grid span {
   display: grid;
-  min-height: 72px;
+  min-height: 94px;
   place-items: center;
+  gap: 5px;
+  padding: 13px 8px;
   border-right: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
   color: var(--muted);
+  text-align: center;
+}
+
+.dimension-grid strong {
+  color: var(--accent);
   font-family: var(--serif);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.dimension-grid small {
+  font-family: var(--sans);
+  font-size: 0.73rem;
+  line-height: 1.45;
 }
 
 .knowledge-layout {
